@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #080c1b;
+    --panel: #11182d;
+    --panel2: #151e38;
+    --line: rgba(178, 197, 255, 0.13);
+    --text: #f4f6ff;
+    --muted: #a3aecb;
+    --cyan: #63e4ee;
+    --violet: #a58bff;
+    --pink: #ff8cc8;
+    --green: #75e2b0;
+    --radius: 22px;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background: radial-gradient(ellipse at 80% -10%, #25265a 0, transparent 34%),
+                radial-gradient(ellipse at 0% 35%, #102d50 0, transparent 28%),
+                #080c1b;
+    color: #f4f6ff;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Atmospheric Glow & Orbits */
+.visual-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(108, 131, 255, 0.18);
+  filter: blur(50px);
+  left: 30%;
+  top: 24%;
+  pointer-events: none;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(169, 198, 255, 0.18);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+.orbit.one {
+  width: 340px;
+  height: 145px;
+  transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+.orbit.two {
+  width: 430px;
+  height: 190px;
+  transform: translate(-50%, -50%) rotate(35deg);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Crisp minimal futuristic scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080c1b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 228, 238, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 228, 238, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

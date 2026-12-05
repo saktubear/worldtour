@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d20">
+<title>ScienceTour — Explore Everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c1b;--panel:#11182d;--panel2:#151e38;--line:rgba(178,197,255,.13);--text:#f4f6ff;--muted:#a3aecb;--cyan:#63e4ee;--violet:#a58bff;--pink:#ff8cc8;--green:#75e2b0;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25265a 0,transparent 34%),radial-gradient(ellipse at 0% 35%,#102d50 0,transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:0 5.2vw}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(8,12,27,.78);backdrop-filter:blur(18px);padding:0 5.2vw}
+.brand{display:flex;align-items:center;gap:11px;font:700 20px "Space Grotesk";letter-spacing:-.6px}.brandmark{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,#56dff1,#8874ff 70%);display:grid;place-items:center;color:#091022;font-size:19px;box-shadow:0 0 28px #6b7aff55}
+nav{display:flex;gap:26px;align-items:center;color:#c0c9e1;font-size:13px}nav a:hover{color:white}.navright{display:flex;gap:10px;align-items:center}.iconbtn,.secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:13px;padding:10px 13px}.iconbtn:hover,.secondary:hover{background:#ffffff14}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;min-height:610px;padding-top:38px;padding-bottom:45px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.hero h1{font:700 clamp(44px,6vw,78px)/1.02 "Space Grotesk";letter-spacing:-4px;margin:18px 0}.hero h1 span{background:linear-gradient(90deg,#75e8ef,#a995ff 55%,#ff9bd3);-webkit-background-clip:text;color:transparent}.hero p{color:#b6c0dc;font-size:17px;line-height:1.75;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.primary{border:0;border-radius:14px;padding:14px 19px;background:linear-gradient(100deg,#67dfe9,#9a86ff);color:#091023;font-weight:700;box-shadow:0 12px 35px #7b82ff30}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.secondary{padding:13px 18px}.hero-meta{display:flex;gap:22px;margin-top:34px;color:var(--muted);font-size:12px}.hero-meta b{color:white;font-size:17px;display:block;margin-bottom:3px}
+.hero-visual{height:480px;position:relative;border:1px solid var(--line);border-radius:32px;background:radial-gradient(circle at 50% 48%,#273c73aa,transparent 52%),linear-gradient(145deg,#121a38,#0c1329 65%,#171536);overflow:hidden;box-shadow:0 30px 90px #0007}.visual-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:#6c83ff22;filter:blur(40px);left:30%;top:24%}.orbit{position:absolute;border:1px solid #a9c6ff2b;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg)}.orbit.one{width:340px;height:145px}.orbit.two{width:430px;height:190px;transform:translate(-50%,-50%) rotate(35deg)}.planet{position:absolute;border-radius:50%;box-shadow:inset -18px -15px 30px #0008,0 0 45px #6e8dff55;animation:float 6s ease-in-out infinite}.earth{width:160px;height:160px;left:calc(50% - 80px);top:calc(50% - 80px);background:radial-gradient(ellipse at 30% 30%,#a2f2dc,#258caa 38%,#18416f 72%,#101a42);}.earth:before{content:"";position:absolute;inset:15px 23px;border-radius:48% 52% 42% 58%;background:#67c99b;clip-path:polygon(12% 4%,55% 0,69% 22%,54% 37%,75% 51%,57% 77%,35% 67%,20% 100%,0 62%,17% 37%);filter:blur(1px)}.saturn{width:70px;height:70px;right:13%;top:20%;background:radial-gradient(circle at 30% 25%,#ffe5a6,#bd8d66 60%,#754f62);animation-delay:-2s}.saturn:after{content:"";position:absolute;width:122px;height:34px;border:8px solid #e9c69a99;border-left-color:#e9c69a55;border-radius:50%;left:-28px;top:18px;transform:rotate(-22deg)}.mini{width:35px;height:35px;left:17%;bottom:21%;background:radial-gradient(circle at 30% 25%,#ffb6dc,#a64eb3 70%,#462e81);animation-delay:-4s}.float-label{position:absolute;padding:8px 11px;border-radius:12px;border:1px solid #b7caff35;background:#111a33c9;backdrop-filter:blur(10px);font-size:11px;color:#dfe8ff}.float-label:before{content:"";display:inline-block;width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-right:7px}.fl1{top:18%;left:12%}.fl2{right:8%;bottom:25%}.fl3{left:8%;top:63%}@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}
+.section{padding:54px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section h2{font:700 clamp(27px,3vw,39px) "Space Grotesk";letter-spacing:-1.5px;margin:8px 0}.sectionhead p{color:var(--muted);margin:0;max-width:500px;line-height:1.6;font-size:14px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cat{position:relative;min-height:210px;padding:20px;border:1px solid var(--line);border-radius:21px;overflow:hidden;background:linear-gradient(145deg,var(--tint),#11182b 68%);transition:.28s transform,.28s border-color,.28s box-shadow;cursor:pointer}.cat:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 42px #0005}.cat .num{font-size:10px;letter-spacing:1.5px;color:var(--accent);font-weight:700}.cat h3{font:600 19px "Space Grotesk";margin:14px 0 7px}.cat p{font-size:12px;line-height:1.55;color:#b4bfd9;max-width:210px;margin:0}.cat-icon{position:absolute;right:17px;top:25px;font-size:43px;filter:drop-shadow(0 10px 18px #0006);opacity:.95}.cat .go{position:absolute;bottom:17px;right:18px;color:var(--accent);font-size:19px}.cat:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-45px;bottom:-75px;background:var(--accent);filter:blur(55px);opacity:.25}
+.feature-row{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.feature{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(135deg,#17254b,#13182e);min-height:205px;position:relative;overflow:hidden}.feature h3{font:600 24px "Space Grotesk";margin:12px 0}.feature p{color:var(--muted);line-height:1.6;font-size:14px;max-width:470px}.feature .feature-visual{position:absolute;right:25px;top:25px;font-size:65px;opacity:.8}.pill{display:inline-flex;padding:6px 9px;border-radius:30px;background:#ffffff10;color:#c7d6ff;font-size:10px;letter-spacing:.5px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px;margin-top:50px;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;z-index:50;background:#050817c9;backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modalbox{width:min(1100px,100%);max-height:90vh;overflow:auto;border:1px solid #a8bbff35;border-radius:26px;background:linear-gradient(145deg,#151e3a,#0c1227);box-shadow:0 30px 100px #000a}.modalhead{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}.modalhead h2{font:600 23px "Space Grotesk";margin:0}.close{border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:10px;width:38px;height:38px;font-size:20px}.modalcontent{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:22px}.scene{height:440px;border-radius:20px;background:radial-gradient(circle at 50% 48%,#263c72,#10182f 60%,#080d1d);position:relative;overflow:hidden;border:1px solid var(--line)}#sceneCanvas{width:100%;height:100%;display:block}.scene model-viewer{display:none;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#263b67,#10182f 68%,#080d1d);--poster-color:transparent}.scene.model-active canvas{display:none}.scene.model-active model-viewer{display:block}.model-switcher{display:none;position:absolute;top:12px;left:12px;right:12px;z-index:3;gap:7px;flex-wrap:wrap}.model-switcher.show{display:flex}.model-switcher button{border:1px solid #b7caff45;background:#101a34dd;color:#e8edff;padding:8px 10px;border-radius:10px;font-size:11px;backdrop-filter:blur(8px)}.model-switcher button.active{background:#a28dff33;border-color:#b7a7ff}.scenehint{position:absolute;left:14px;bottom:13px;color:#b7c5e4;background:#0b1228b9;padding:8px 11px;border-radius:10px;font-size:11px}.details{padding:8px 4px}.details .eyebrow{margin-bottom:10px}.details h3{font:600 27px "Space Grotesk";margin:0 0 12px}.details p{color:#b7c2df;line-height:1.7;font-size:14px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.fact{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px}.fact b{display:block;font-size:17px}.fact span{font-size:10px;color:var(--muted)}.learnbox{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:14px;margin-top:16px}.learnbox b{font-size:13px}.learnbox p{font-size:12px;margin-bottom:0}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.controls button{border:1px solid var(--line);background:#ffffff0b;color:white;padding:9px 12px;border-radius:10px;font-size:12px}.controls button.active{background:#786bff33;border-color:#9d91ff}
+.search{width:min(270px,35vw);background:#ffffff09;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:white;outline:none}.search:focus{border-color:#7bdde8}.empty{color:var(--muted);padding:24px;text-align:center}
+@media(max-width:1000px){.category-grid{grid-template-columns:repeat(3,1fr)}nav{gap:13px}.hero{min-height:540px}.hero-visual{height:420px}}
+@media(max-width:720px){header{height:66px;padding:0 18px}nav{display:none}.shell{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:40px;min-height:auto}.hero h1{letter-spacing:-2.5px}.hero-visual{height:350px;grid-row:1}.hero-meta{gap:14px}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.cat{min-height:195px;padding:15px}.cat-icon{font-size:32px;right:12px;top:20px}.cat h3{font-size:16px}.cat p{font-size:11px}.section{padding:36px 0}.sectionhead{align-items:start;flex-direction:column}.feature-row{grid-template-columns:1fr}.modalcontent{grid-template-columns:1fr;padding:14px}.scene{height:320px}.details h3{font-size:23px}.search{width:42vw}footer{gap:10px;flex-direction:column}}
+@media(max-width:390px){.category-grid{grid-template-columns:1fr}.cat{min-height:160px}.hero-visual{height:300px}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><span class="brandmark">✳</span> ScienceTour</a>
+  <nav><a href="#explore">Explore</a><a href="#discoveries">Discoveries</a><a href="#learning">Learning Lab</a></nav>
+  <div class="navright"><input class="search" id="search" placeholder="⌕  Search science..." aria-label="Search categories"><button class="iconbtn" id="randomBtn" title="Random discovery">✦</button></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">✦ YOUR INTERACTIVE SCIENCE MUSEUM</div>
+      <h1>Curiosity is<br>your <span>superpower.</span></h1>
+      <p>Travel from the smallest particles to the farthest galaxies. Explore real scientific ideas through interactive 3D experiences, experiments and discoveries.</p>
+      <div class="actions"><button class="primary" onclick="document.querySelector('#explore').scrollIntoView({behavior:'smooth'})">Start exploring&nbsp; →</button><button class="secondary" id="tourBtn">▷ &nbsp;Take a mini tour</button></div>
+      <div class="hero-meta"><div><b>20</b> science worlds</div><div><b>3D</b> interactive scenes</div><div><b>∞</b> questions to explore</div></div>
+    </div>
+    <div class="hero-visual" aria-label="Decorative interactive science scene">
+      <div class="visual-glow"></div><div class="orbit one"></div><div class="orbit two"></div><div class="planet earth"></div><div class="planet saturn"></div><div class="planet mini"></div>
+      <div class="float-label fl1">Explore the cosmos</div><div class="float-label fl2">Discover new worlds</div><div class="float-label fl3">Understand life</div>
+    </div>
+  </section>
+
+  <section class="section" id="explore">
+    <div class="sectionhead"><div><div class="eyebrow">PICK YOUR NEXT ADVENTURE</div><h2>Explore the science universe</h2></div><p>Choose a topic, dive into an interactive scene, and learn by exploring instead of just reading.</p></div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <section class="section" id="discoveries">
+    <div class="sectionhead"><div><div class="eyebrow">SMALL FACTS, BIG WONDER</div><h2>Today's discoveries</h2></div><p>Quick sparks of curiosity to send you down a fascinating rabbit hole.</p></div>
+    <div class="feature-row">
+      <article class="feature"><span class="pill">SPACE • DID YOU KNOW?</span><div class="feature-visual">🪐</div><h3>A day on Venus is longer than its year.</h3><p>Venus rotates so slowly that one rotation takes longer than one trip around the Sun. Its unusual rotation makes its days and years very different from Earth's.</p><button class="secondary" onclick="openTopic('solar')">Explore the Solar System →</button></article>
+      <article class="feature"><span class="pill">BIOLOGY • DISCOVERY</span><div class="feature-visual">🧬</div><h3>Your DNA is packed into tiny cells.</h3><p>Most human cells contain roughly two metres of DNA, folded and organized so it fits inside the cell nucleus.</p><button class="secondary" onclick="openTopic('dna')">Explore DNA →</button></article>
+    </div>
+  </section>
+  <section class="section" id="learning">
+    <div class="sectionhead"><div><div class="eyebrow">LEARN BY DOING</div><h2>Your mini learning lab</h2></div></div>
+    <div class="feature-row">
+      <article class="feature"><span class="pill">QUICK CHALLENGE</span><div class="feature-visual">🧠</div><h3>Can you name the red planet?</h3><p>Test your space knowledge with a quick question. No pressure — every answer is a chance to learn.</p><div class="controls"><button onclick="answerQuiz(this,false)">Venus</button><button onclick="answerQuiz(this,true)">Mars</button><button onclick="answerQuiz(this,false)">Jupiter</button></div><p id="quizFeedback" aria-live="polite"></p></article>
+      <article class="feature"><span class="pill">RANDOM DISCOVERY</span><div class="feature-visual">✨</div><h3>Let curiosity choose.</h3><p>Jump into a surprise topic. You might discover a world you didn't know you wanted to explore.</p><button class="primary" id="surpriseBtn">Surprise me →</button></article>
+    </div>
+  </section>
+</main>
+<footer class="shell"><span>✳ ScienceTour · Explore Everything. Understand Anything.</span><span>Built for curious minds · Learning prototype</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modalbox">
+  <div class="modalhead"><h2 id="modalTitle">Explore</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div class="modalcontent">
+   <div class="scene"><canvas id="sceneCanvas"></canvas><model-viewer id="realModel" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1.1" exposure="1.05" environment-image="neutral" interaction-prompt="auto" touch-action="pan-y"></model-viewer><div class="model-switcher" id="modelSwitcher" aria-hidden="true"></div><div class="scenehint" id="sceneHint">Drag to rotate · Scroll to zoom</div></div>
+   <div class="details"><div class="eyebrow" id="topicCategory">SCIENCE EXPLORER</div><h3 id="topicName"></h3><p id="topicDescription"></p><div class="facts" id="topicFacts"></div><div class="learnbox"><b>Explore this idea</b><p id="topicLearn"></p></div><p id="modelCredit" style="font-size:10px;color:#8f9bb9;margin-top:10px;display:none">3D model: CC0 public-domain asset. Educational reference, not medical advice.</p><div class="controls"><button id="rotateBtn" class="active">⟳ Auto rotate</button><button id="resetBtn">↺ Reset view</button><button id="factBtn">✦ Another fact</button></div></div>
+  </div>
+ </div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+const topics=[
+['solar','Solar System','Space','Explore our stellar neighbourhood, from the scorching Sun to distant icy Neptune.','☀️','#9d85ff','8 planets','1 star','Planets orbit the Sun because of gravity. Their sizes and distances in many teaching models are not shown to scale.','Try selecting a planet in a full solar-system simulation and compare its orbit, day length and year.'],
+['periodic','Periodic Table','Chemistry','Meet the building blocks of ordinary matter and discover patterns in their properties.','⚗️','#6ee4df','118 elements','7 periods','Elements are arranged by atomic number — the number of protons in an atom’s nucleus.','Compare elements in the same group to spot patterns in how they react.'],
+['anatomy','Human Anatomy','Biology','Explore the systems that work together to keep the human body alive.','🫀','#ff8dbb','11 body systems','206 bones (adult)','The body is made of interacting systems, including muscular, skeletal, nervous and circulatory systems.','A real anatomy viewer should use a medically reviewed, layered model so muscles, bones and organs can be switched independently.'],
+['brain','The Brain','Neuroscience','Discover the structures involved in movement, memory, sensation and thought.','🧠','#a995ff','~86 billion neurons','Many connected regions','The brain contains billions of neurons that communicate through electrical and chemical signals.','Explore a brain model by selecting a region and learning its role. Brain functions are distributed across connected networks.'],
+['dna','DNA & Genetics','Biology','Unpack the double helix and learn how genetic information is stored and copied.','🧬','#69dfb2','4 DNA bases','Double helix','DNA uses four bases — A, T, C and G — to encode genetic information.','Pair A with T and C with G. This complementary pairing helps DNA be copied.'],
+['quantum','Atoms & Quantum World','Physics','Zoom into matter and explore the surprising rules that govern tiny scales.','⚛️','#6bd6f2','3 main subatomic particles','Quantum rules','Atoms contain a nucleus of protons and neutrons surrounded by electrons. Electron behaviour is described by quantum mechanics.','An orbital is a probability distribution, not a tiny planet-like path around the nucleus.'],
+['blackhole','Black Holes','Astrophysics','Explore extreme gravity, event horizons and the bending of light.','🌌','#b18cff','Extreme gravity','Light cannot escape inside the horizon','A black hole is a region of spacetime where gravity is so strong that nothing, not even light, can escape from within its event horizon.','Gravitational lensing can bend light from objects behind a black hole, creating distorted images.'],
+['earth','Earth Explorer','Earth Science','Explore our planet’s layers, landscapes, oceans and moving tectonic plates.','🌍','#5bd8c4','4 main internal layers','1 active surface system','Earth’s outer shell is broken into tectonic plates that move slowly over the mantle.','Compare a cross-section of Earth with a map of plate boundaries to understand where many earthquakes and volcanoes occur.'],
+['dino','Dinosaurs','Paleontology','Travel through deep time and meet some of the remarkable animals of prehistory.','🦖','#a9d77a','Triassic to Cretaceous','Millions of years ago','Birds are living dinosaurs — the only dinosaur lineage that survived the mass extinction at the end of the Cretaceous.','Compare fossils, footprints and skeletons to see how scientists infer how extinct animals lived.'],
+['animals','Animal Kingdom','Zoology','Discover the incredible diversity of animal life and the adaptations that help it survive.','🦋','#ffb47c','Millions of species','Many habitats','Animal adaptations can include camouflage, specialized senses, body structures and behaviours.','Choose an animal and connect its features to the habitat in which it lives.'],
+['physics','Physics Lab','Physics','Experiment with motion, forces, light, sound and the rules of the physical world.','🧲','#69c5ff','Hands-on simulations','Change variables','A force can change an object’s motion. Newton’s second law connects net force, mass and acceleration.','Change one variable at a time in an experiment so you can tell what caused the result.'],
+['chemistry','Chemistry Lab','Chemistry','Explore molecules, chemical bonds, materials and how substances transform.','🧪','#70e4cf','Molecules & reactions','Matter transforms','Chemical reactions rearrange atoms; they do not create or destroy atoms.','Track the atoms before and after a reaction to understand conservation of matter.'],
+['rockets','Rockets & Space Tech','Engineering','Take apart spacecraft and learn how humans explore beyond Earth.','🚀','#83aaff','Satellites & probes','Space missions','Rockets move forward by expelling propellant backward, following conservation of momentum.','Explore a rocket in layers: payload, guidance, propulsion and structure.'],
+['technology','Technology & Computers','Engineering','Discover the components that make computers and modern technology work.','💻','#83baff','CPU, GPU, RAM','Hardware & software','A CPU executes instructions, while a GPU is designed to process many operations in parallel.','Follow a simple data journey from storage into memory and through the processor.'],
+['ocean','Ocean Explorer','Oceanography','Dive through ocean zones and discover life in one of Earth’s least explored places.','🐙','#52d9e7','5 broad zones','Deep-sea life','Sunlight decreases with depth, and much of the deep ocean is cold, dark and under immense pressure.','Compare ocean zones by depth, light and pressure.'],
+['geology','Volcanoes & Geology','Earth Science','Explore rocks, minerals, volcanoes and the forces shaping our planet.','🌋','#ff9e75','Rock cycle','Plate tectonics','Rocks are continually transformed through the rock cycle by melting, cooling, weathering and pressure.','Trace how an igneous rock can become sedimentary and later metamorphic.'],
+['plants','Plant World','Botany','Explore plant structures and the processes that turn sunlight into stored chemical energy.','🌱','#7de1a2','Photosynthesis','Plant cells','Photosynthesis uses light energy to help convert carbon dioxide and water into sugars and oxygen.','Follow water from roots to leaves and see how light energy supports sugar production.'],
+['cells','Cell Biology','Biology','Zoom into cells and discover the tiny structures that carry out life’s processes.','🔬','#70dfc8','Cell organelles','Life’s building blocks','Mitochondria help cells release usable energy from food molecules. Plant cells also have chloroplasts.','Compare plant and animal cells and identify which structures they share.'],
+['math','Mathematics & Geometry','Mathematics','See patterns, shapes, symmetry and mathematical ideas in interactive form.','📐','#c19aff','Patterns & proofs','Visual thinking','The Fibonacci sequence is a number pattern in which each term is the sum of the two before it.','Try building a spiral from squares whose side lengths follow Fibonacci numbers.'],
+['weather','Weather & Climate','Climate Science','Understand the atmosphere, storms, climate systems and the water cycle.','⛈️','#7bbcff','Atmosphere','Weather vs climate','Weather describes short-term atmospheric conditions; climate describes patterns over longer periods.','Trace water through evaporation, condensation, precipitation and collection.']
+];
+const grid=document.querySelector('#categoryGrid');
+function renderCards(list=topics){grid.innerHTML=list.map((t,i)=>`<article class="cat" data-id="${t[0]}" style="--accent:${t[5]};--tint:${t[5]}1a"><div class="num">${String(i+1).padStart(2,'0')} / ${t[2].toUpperCase()}</div><div class="cat-icon">${t[4]}</div><h3>${t[1]}</h3><p>${t[3]}</p><div class="go">↗</div></article>`).join('');grid.querySelectorAll('.cat').forEach(el=>el.addEventListener('click',()=>openTopic(el.dataset.id)));}
+renderCards();
+const modal=document.querySelector('#modal');let renderer,scene,camera,mesh,group,animating=true,raf;
+function createScene(topic){
+ const canvas=document.querySelector('#sceneCanvas');
+ if(renderer){renderer.dispose();renderer=null}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x101a35);
+ camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,5);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xc8dcff,0x28304a,2.0));
+ const light=new THREE.DirectionalLight(0xffe8d6,3.0);light.position.set(3,5,6);light.castShadow=true;scene.add(light);
+ const rim=new THREE.DirectionalLight(0x718cff,2.1);rim.position.set(-4,1,-4);scene.add(rim);
+ const fill=new THREE.PointLight(0x75d9ed,12);fill.position.set(-2,-2,4);scene.add(fill);
+ group=new THREE.Group();scene.add(group);
+ const mat=(color,rough=.42,metal=.08)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const id=topic[0];
+ if(id==='solar'||id==='earth'||id==='blackhole'){
+   const colors=id==='solar'?[0xffc65c,0x9b8bce,0x6e9de0,0xb97d63,0xd9a66e,0xd7c3a1,0x72c9c7]:id==='earth'?[0x2787bf]:[0x171326];
+   if(id==='solar'){
+    const sun=new THREE.Mesh(new THREE.SphereGeometry(.56,48,32),new THREE.MeshBasicMaterial({color:0xffc85d}));group.add(sun);
+    colors.slice(1).forEach((c,i)=>{let r=.12+(i%3)*.035;let orbit=1.0+i*.36;let p=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),mat(c,.65));p.position.set(Math.cos(i*1.4)*orbit,Math.sin(i*1.4)*orbit*.35,Math.sin(i*1.4)*orbit*.4);group.add(p);});
+    let ring=new THREE.Mesh(new THREE.TorusGeometry(2.35,.006,8,120),new THREE.MeshBasicMaterial({color:0x7b9bda}));ring.rotation.x=1.1;group.add(ring);
+   } else if(id==='earth'){
+    let e=new THREE.Mesh(new THREE.SphereGeometry(1.35,64,48),new THREE.MeshStandardMaterial({color:0x277eae,roughness:.75}));group.add(e);
+    let cloud=new THREE.Mesh(new THREE.SphereGeometry(1.39,48,36),new THREE.MeshBasicMaterial({color:0x9ce8e0,transparent:true,opacity:.12,wireframe:true}));group.add(cloud);
+   } else {
+    let disk=new THREE.Mesh(new THREE.TorusGeometry(1.25,.32,24,100),new THREE.MeshBasicMaterial({color:0xffa34f,transparent:true,opacity:.8}));disk.rotation.x=1.15;group.add(disk);
+    let hole=new THREE.Mesh(new THREE.SphereGeometry(.68,48,32),new THREE.MeshBasicMaterial({color:0x03040b}));group.add(hole);
+   }
+ } else if(id==='quantum'||id==='periodic'){
+   let nucleus=new THREE.Mesh(new THREE.SphereGeometry(.36,32,24),mat(0xff8b79));group.add(nucleus);
+   for(let i=0;i<3;i++){let ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.012,8,100),new THREE.MeshBasicMaterial({color:[0x6ce6ed,0xb29aff,0xff91c8][i]}));ring.rotation.set(i*.9,i*.8,i*.55);group.add(ring);let e=new THREE.Mesh(new THREE.SphereGeometry(.1,20,16),mat(0x6ce6ed));e.position.set(Math.cos(i*2)*1.05,Math.sin(i*2)*.7,Math.sin(i)*.55);group.add(e);}
+ } else if(id==='dna'){
+   for(let i=0;i<90;i++){let a=i*.19,y=(i-45)*.035;for(let s=0;s<2;s++){let x=Math.cos(a+s*Math.PI)*.85,z=Math.sin(a+s*Math.PI)*.85;let bead=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),mat(s?0x70dcb4:0x9e8cff));bead.position.set(x,y,z);group.add(bead);}if(i%4===0){let a1=new THREE.Vector3(Math.cos(a)*.85,y,Math.sin(a)*.85),a2=new THREE.Vector3(-Math.cos(a)*.85,y,-Math.sin(a)*.85);let d=a2.clone().sub(a1);let bar=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,d.length(),8),mat(0xffc77d));bar.position.copy(a1).add(a2).multiplyScalar(.5);bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(bar);}}
+ } else if(id==='anatomy'||id==='brain'||id==='cells'){
+   // Higher-detail educational geometry: sculpted forms, layered structures and distinct materials.
+   const smooth=(color,rough=.58,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+   const addEllipsoid=(parent,color,pos,scale,rough=.55)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),smooth(color,rough));m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m};
+   const tube=(pts,r,color,segments=48)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,r,10,false),smooth(color,.48));group.add(m);return m};
+   if(id==='anatomy'){
+     // Anatomical overview with recognizable body proportions and visible major organs.
+     const skin=smooth(0xc98e78,.72), muscle=smooth(0xa9434b,.62), bone=smooth(0xe7ddc7,.78), organ=smooth(0xb8324f,.48), lung=smooth(0xc46d82,.62), blue=smooth(0x397fc0,.45), red=smooth(0xc94b48,.45);
+     // Head, neck, shoulders, chest, waist and pelvis.
+     addEllipsoid(group,0xd9a58e,[0,1.72,0],[.30,.38,.28]);
+     addEllipsoid(group,skin,[0,1.22,0],[.14,.22,.15]);
+     addEllipsoid(group,skin,[0,.55,0],[.48,.68,.27]);
+     addEllipsoid(group,skin,[0,-.12,0],[.34,.42,.24]);
+     addEllipsoid(group,skin,[0,-.53,0],[.43,.30,.28]);
+     // Paired upper/lower limbs, joint caps and hands/feet.
+     for(const side of [-1,1]){
+       addEllipsoid(group,skin,[side*.49,.91,0],[.23,.22,.24]);
+       const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.56,8,20),skin);upper.position.set(side*.69,.48,0);upper.rotation.z=-side*.16;group.add(upper);
+       addEllipsoid(group,skin,[side*.79,.10,0],[.105,.11,.12]);
+       const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.54,8,20),skin);fore.position.set(side*.87,-.20,0);fore.rotation.z=-side*.10;group.add(fore);
+       addEllipsoid(group,skin,[side*.91,-.54,.01],[.10,.16,.09]);
+       const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.68,8,20),skin);thigh.position.set(side*.22,-1.16,0);group.add(thigh);
+       addEllipsoid(group,skin,[side*.22,-1.58,0],[.13,.14,.14]);
+       const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.66,8,20),skin);shin.position.set(side*.22,-1.98,0);group.add(shin);
+       addEllipsoid(group,skin,[side*.22,-2.37,.12],[.13,.10,.25]);
+       // Surface muscle groups on the front-facing side.
+       addEllipsoid(group,0x9f3544,[side*.25,.73,.225],[.19,.34,.105]);
+       addEllipsoid(group,0xb64b55,[side*.67,.48,.105],[.105,.30,.10]);
+       addEllipsoid(group,0x9f3544,[side*.22,-1.15,.13],[.13,.39,.12]);
+       addEllipsoid(group,0xb64b55,[side*.22,-1.99,.10],[.085,.34,.09]);
+       // Shoulder cap and pectoral muscle.
+       addEllipsoid(group,0xb94c59,[side*.48,.91,.18],[.20,.19,.12]);
+       addEllipsoid(group,0xb94c59,[side*.20,.70,.25],[.22,.18,.10]);
+       // Paired lungs.
+       addEllipsoid(group,0xb96a7b,[side*.19,.48,.19],[.16,.31,.12]);
+       // Rib arcs on the front plane.
+       for(let j=0;j<5;j++){
+         const y=.79-j*.105, w=.18+j*.018;
+         tube([[0,y,.29],[side*w*.55,y-.035,.31],[side*w,y-.10,.25]],.018,0xe6d8c3,20);
+       }
+     }
+     // Sternum, spine, heart, liver and stomach as separate, readable structures.
+     const sternum=new THREE.Mesh(new THREE.BoxGeometry(.075,.56,.055),bone);sternum.position.set(0,.55,.31);group.add(sternum);
+     for(let j=0;j<10;j++)addEllipsoid(group,0xe4d9c4,[0,.98-j*.16,-.13],[.09,.055,.09]);
+     addEllipsoid(group,0xc93655,[0,.48,.34],[.13,.19,.13]).rotation.z=-.25;
+     addEllipsoid(group,0x8e4b3e,[-.18,.12,.20],[.26,.17,.12]);
+     addEllipsoid(group,0xd18a58,[.20,.18,.22],[.16,.20,.11]);
+     // Major vessels.
+     tube([[0,-.38,.20],[0,.12,.20],[0,.54,.23],[0,.85,.18]],.025,0xc9474a);
+     tube([[0,.36,.19],[-.12,.56,.19],[-.18,.79,.15]],.014,0x4d83c5);
+     tube([[0,.36,.19],[.12,.56,.19],[.18,.79,.15]],.014,0x4d83c5);
+     camera.position.set(0,0,6.2);
+   }else if(id==='brain'){
+     const cortex=smooth(0xd98da7,.8),cortex2=smooth(0xe7a9b8,.78),deep=smooth(0xb66e91,.72),stemMat=smooth(0xd9a18e,.72);
+     // Two hemispheres with many curved gyri, rather than a cluster of identical spheres.
+     for(const side of [-1,1]){
+       const hemi=addEllipsoid(group,side<0?0xd88ca6:0xe3a0b4,[side*.38,.12,0],[.58,.72,.49]);
+       hemi.material=cortex;
+       for(let k=0;k<9;k++){
+         const y=.62-k*.13, z=.34+Math.sin(k*1.7)*.055;
+         const pts=[];for(let n=0;n<=12;n++){const u=n/12;pts.push([side*(.12+u*.70),y+Math.sin(u*Math.PI*2+k*.65)*.045,z+Math.cos(u*Math.PI*2+k*.65)*.045]);}
+         tube(pts,.027,k%2?0xe9afbd:0xc97898,30);
+       }
+       for(let k=0;k<5;k++){
+         const pts=[];for(let n=0;n<=12;n++){const u=n/12;pts.push([side*(.18+u*.55),-.45+u*.98,.34+Math.sin(u*Math.PI*2+k)*.045]);}
+         tube(pts,.022,0xc97898,28);
+       }
+     }
+     // Midline, cerebellum and brainstem.
+     addEllipsoid(group,0xb66f91,[0,-.48,-.02],[.24,.31,.34]);
+     addEllipsoid(group,0xe5a7b5,[0,-.57,-.24],[.38,.25,.28]);
+     for(let i=0;i<7;i++)tube([[-.28+i*.08,-.58,-.02],[-.25+i*.08,-.47,.12],[-.22+i*.08,-.38,-.02]],.018,0xb66f91,18);
+     const stem=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.62,8,18),stemMat);stem.position.set(0,-1.03,-.04);stem.rotation.x=-.12;group.add(stem);
+     camera.position.set(0,0,4.6);
+   }else{
+     // Animal cell with a cutaway shell and recognizable organelles.
+     const membrane=new THREE.Mesh(new THREE.SphereGeometry(1.18,64,48,0,Math.PI*1.72,0,Math.PI),new THREE.MeshPhysicalMaterial({color:0x55c9ae,roughness:.24,metalness:.04,transparent:true,opacity:.34,side:THREE.DoubleSide,clearcoat:.8}));membrane.scale.set(1.35,.92,.92);membrane.rotation.z=-.12;group.add(membrane);
+     const cytoplasm=new THREE.Mesh(new THREE.SphereGeometry(1.02,56,40),new THREE.MeshStandardMaterial({color:0x65c9ae,roughness:.48,transparent:true,opacity:.20,side:THREE.DoubleSide}));cytoplasm.scale.set(1.28,.82,.85);group.add(cytoplasm);
+     addEllipsoid(group,0x7864c9,[-.18,.03,.12],[.39,.34,.33]);
+     addEllipsoid(group,0x9d8be9,[-.10,.03,.39],[.19,.17,.06]);
+     // Mitochondria with folded inner membranes.
+     for(const [x,y,z,rot] of [[.62,.34,.18,.45],[-.67,-.22,.08,-.5],[.32,-.48,.24,-.25]]){
+       const mito=addEllipsoid(group,0xe7a34e,[x,y,z],[.27,.13,.12]);mito.rotation.z=rot;
+       for(let k=0;k<3;k++)tube([[x-.16,y-.03+k*.045,z+.08],[x-.06,y+.035-k*.035,z+.12],[x+.04,y-.03+k*.04,z+.09],[x+.16,y+.02-k*.035,z+.06]],.012,0x9d603a,20);
+     }
+     // Golgi stacks.
+     for(let i=0;i<5;i++){const yy=.43+i*.075;tube([[.02,yy,.25],[.17,yy+.04,.30],[.34,yy,.25],[.43,yy-.035,.18]],.035,0xe6a2c5,24);}
+     // Endoplasmic reticulum around the nucleus.
+     for(let i=0;i<6;i++){const a=i*Math.PI/3;tube([[-.2+Math.cos(a)*.32,.03+Math.sin(a)*.27,.28],[-.2+Math.cos(a+1)*.48,.03+Math.sin(a+1)*.36,.22],[-.2+Math.cos(a+2)*.40,.03+Math.sin(a+2)*.30,.12]],.018,0x6d8ed0,24);}
+     // Ribosomes and vesicles.
+     for(let i=0;i<34;i++){const a=i*2.399,r=.45+(i%5)*.10;addEllipsoid(group,i%3?0xf2cf78:0xe28c9a,[Math.cos(a)*r,Math.sin(a)*r*.65,.35+Math.sin(i*1.7)*.12],[.035,.035,.035],.35);}
+     camera.position.set(0,0,4.7);
+   }
+ } else {
+   const palette=[0x6ddfe9,0xa38cff,0xffa4cf,0x80e0b2,0xffc77e];
+   for(let i=0;i<9;i++){let g=new THREE.IcosahedronGeometry(.22+(i%3)*.08,2);let m=new THREE.Mesh(g,mat(palette[i%palette.length],.3,.22));m.position.set(Math.sin(i*2.4)*1.05,Math.cos(i*1.6)*.8,Math.sin(i*.9)*.75);group.add(m);}
+   for(let i=0;i<6;i++){let line=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.75,8),mat(0x8db9e8));line.position.set(Math.sin(i*2)*.5,Math.cos(i*1.3)*.4,0);line.rotation.z=i*.55;group.add(line);}
+ }
+ const starGeo=new THREE.BufferGeometry(),arr=[];for(let i=0;i<500;i++)arr.push((Math.random()-.5)*18,(Math.random()-.5)*12,(Math.random()-.5)*10-3);starGeo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9dbbff,size:.018,transparent:true,opacity:.7})));
+ function resize(){if(!renderer)return;let w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
+ new ResizeObserver(resize).observe(canvas);
+ let drag=false,px=0,py=0;canvas.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)};canvas.onpointerup=()=>drag=false;canvas.onpointermove=e=>{if(drag){group.rotation.y+=(e.clientX-px)*.009;group.rotation.x+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY}};canvas.onwheel=e=>{camera.position.z=Math.max(2.4,Math.min(8,camera.position.z+e.deltaY*.005))};
+ function loop(){raf=requestAnimationFrame(loop);if(animating&&group){group.rotation.y+=.002;group.rotation.x+=.0005}renderer.render(scene,camera)}loop();
+}
+const anatomyModels={
+ muscles:{src:'https://cdn.mint.gg/owned-artifacts/671a24dcfa0e529338cd11e4f41cd28a17eb60387b2885940f91c543f7a07628',alt:'Human muscular system model',credit:'Human Muscle Figure · CC0 1.0 · Mint',url:'https://mint.gg/free-3d-models/human-muscle-figure'},
+ skeleton:{src:'https://cdn.mint.gg/owned-artifacts/5f93e0aa1871a3a54d0e8c62a1f1bdfd3f3808317c204be32c5bde3582d9d3de',alt:'Human skeleton model',credit:'Anatomical Human Skeleton · CC0 1.0 · Mint',url:'https://mint.gg/free-3d-models/anatomical-human-skeleton'},
+ torso:{src:'https://cdn.mint.gg/owned-artifacts/f1b3a80807d23f8693bbc5a9f4b851acfeb8bd0b92312f2e1a3d4f47d06bc450',alt:'Human torso showing internal organs',credit:'Anatomical Human Torso · CC0 1.0 · Mint',url:'https://mint.gg/free-3d-models/anatomical-human-torso'}
+};
+function showAnatomyModel(which='muscles'){
+ const sceneEl=document.querySelector('.scene'), viewer=document.querySelector('#realModel'), canvas=document.querySelector('#sceneCanvas'), switcher=document.querySelector('#modelSwitcher');
+ const m=anatomyModels[which]; if(!m)return;
+ sceneEl.classList.add('model-active');switcher.classList.add('show');
+ viewer.setAttribute('src',m.src);viewer.setAttribute('alt',m.alt);viewer.setAttribute('camera-orbit','0deg 75deg 2.8m');viewer.setAttribute('field-of-view','32deg');
+ document.querySelector('#sceneHint').textContent='Drag to rotate · Scroll/pinch to zoom';
+ const credit=document.querySelector('#modelCredit');credit.style.display='block';credit.innerHTML=`Model: <a href="${m.url}" target="_blank" rel="noopener" style="color:#9fdde9;text-decoration:underline">${m.credit}</a>`;
+ switcher.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.model===which));
+}
+window.openTopic=function(id){
+ const t=topics.find(x=>x[0]===id);if(!t)return;
+ document.querySelector('#modalTitle').textContent=t[1];document.querySelector('#topicCategory').textContent=t[2]+' • SCIENCE EXPLORER';document.querySelector('#topicName').textContent=t[1];document.querySelector('#topicDescription').textContent=t[3];document.querySelector('#topicLearn').textContent=t[9];
+ document.querySelector('#topicFacts').innerHTML=`<div class="fact"><b>${t[6]}</b><span>EXPLORE</span></div><div class="fact"><b>${t[7]}</b><span>KEY IDEA</span></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+ const sceneEl=document.querySelector('.scene'),viewer=document.querySelector('#realModel'),switcher=document.querySelector('#modelSwitcher'),credit=document.querySelector('#modelCredit');
+ sceneEl.classList.remove('model-active');switcher.classList.remove('show');credit.style.display='none';viewer.removeAttribute('src');
+ createScene(t)
+ document.querySelector('#factBtn').onclick=()=>{document.querySelector('#topicLearn').textContent=t[8]};
+ document.querySelector('#rotateBtn').onclick=e=>{animating=!animating;e.currentTarget.classList.toggle('active',animating);e.currentTarget.textContent=animating?'⟳ Auto rotate':'▶ Resume rotation'};
+ document.querySelector('#resetBtn').onclick=()=>{if(group){group.rotation.set(0,0,0);camera.position.set(0,0,5)}};
+};
+function close(){modal.classList.remove('open');document.body.style.overflow='';document.querySelector('#realModel').removeAttribute('src');document.querySelector('.scene').classList.remove('model-active');document.querySelector('#modelSwitcher').classList.remove('show');cancelAnimationFrame(raf);if(renderer){renderer.dispose();renderer=null}}
+document.querySelector('#modelSwitcher').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showAnatomyModel(b.dataset.model)));
+document.querySelector('#closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});window.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();renderCards(topics.filter(t=>(t[1]+' '+t[2]+' '+t[3]).toLowerCase().includes(q)))});
+function random(){let t=topics[Math.floor(Math.random()*topics.length)];openTopic(t[0])}
+document.querySelector('#randomBtn').onclick=random;document.querySelector('#surpriseBtn').onclick=random;
+document.querySelector('#tourBtn').onclick=()=>{let sequence=['solar','earth','dino','anatomy','quantum'];let i=0;openTopic(sequence[i]);const next=()=>{i=(i+1)%sequence.length;openTopic(sequence[i])};document.querySelector('#factBtn').onclick=next;document.querySelector('#topicLearn').textContent='Mini tour: use the discovery controls to move through five science worlds.'};
+window.answerQuiz=(btn,correct)=>{document.querySelectorAll('.feature .controls button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelector('#quizFeedback').textContent=correct?'Correct! Mars is known as the Red Planet. +10 curiosity points ✨':'Not quite — the answer is Mars, because iron minerals in its soil give it a reddish appearance.'};
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "ScienceTour",
+  "description": "Explore Everything. Understand Anything. An interactive 3D science museum with 15 scientific domains, 118-element periodic table, live physics and chemistry labs, and guided 3D science tours.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
